@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102016"><meta name="description" content="Антискролл — короткие уроки для 8 класса">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Антискролл</title>
+<style>
+:root{--bg:#0d1510;--panel:#17231b;--panel2:#203127;--text:#f2f7f2;--muted:#a9b9ad;--accent:#8ee6a5;--accentText:#102016;--line:#304337;--good:#2f9d62;--bad:#d65c68;--shadow:0 12px 35px #0003}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,var(--panel2),var(--bg) 62%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;transition:background .3s,color .3s}
+body[data-theme="purple"]{--bg:#130e1d;--panel:#211832;--panel2:#302044;--text:#f7f1ff;--muted:#c0b1d0;--accent:#c6a0ff;--accentText:#211432;--line:#49345e;--good:#6abf91}
+body[data-theme="light"]{--bg:#edf2f5;--panel:#fff;--panel2:#e4edf2;--text:#17232a;--muted:#60717b;--accent:#287bba;--accentText:#fff;--line:#d0dce2;--good:#268653;--bad:#c23d4b}
+body[data-theme="sunny"]{--bg:#fff6e6;--panel:#fffdf6;--panel2:#ffedc7;--text:#3c2b13;--muted:#88704c;--accent:#e7a52d;--accentText:#33220a;--line:#ead7ae;--good:#43864c;--bad:#c74b43}
+body[data-theme="night"]{--bg:#080d19;--panel:#111a2b;--panel2:#1b2940;--text:#eaf1ff;--muted:#9eacc5;--accent:#83b8ff;--accentText:#0d1a2e;--line:#2b3c58;--good:#42a77a}
+button{font:inherit;cursor:pointer}main{max-width:780px;margin:auto;padding:16px 16px 42px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}.logo{font-weight:900;letter-spacing:-.7px;font-size:21px}.logo span{color:var(--accent)}
+.iconbtn,.secondary{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:9px 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;min-width:0}.stat b{display:block;font-size:18px}.stat small{color:var(--muted);font-size:11px}
+h1{font-size:clamp(25px,6vw,34px);line-height:1.12;margin:18px 0 7px}.muted{color:var(--muted)}.section{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin:22px 0 10px}
+.subjects{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scroll-snap-type:x mandatory}.subject{flex:0 0 145px;scroll-snap-align:start;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:13px;min-height:112px}.subject:active{transform:scale(.98)}.subject .emoji{font-size:23px}.subject b{display:block;margin:6px 0 2px}.subject small{color:var(--muted)}
+.modebar{display:flex;gap:8px;flex-wrap:wrap}.mode{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text)}.mode.active{background:var(--accent);color:var(--accentText);border-color:var(--accent);font-weight:800}
+.primary{border:0;background:var(--accent);color:var(--accentText);font-weight:800;border-radius:13px;padding:12px 16px}.wide{width:100%;margin-top:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}.hidden{display:none!important}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.back{border:0;background:none;color:var(--accent);padding:4px 0}.progress{height:6px;background:var(--panel2);border-radius:10px;overflow:hidden;margin:13px 0}.progress div{height:100%;width:0;background:var(--accent);transition:width .3s}
+h2{font-size:23px;line-height:1.2;margin:13px 0}.fact{background:var(--panel2);border-left:3px solid var(--accent);border-radius:10px;padding:13px;margin:14px 0}.question{font-size:19px;font-weight:750;margin:17px 0 12px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:12px;padding:12px;text-align:left}.answer.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 20%,var(--panel))}.answer.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 17%,var(--panel))}.answer:disabled{cursor:default}.feedback{min-height:44px;color:var(--muted);padding-top:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.themegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.themeopt{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);text-align:left}.themeopt.selected{outline:2px solid var(--accent)}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.subjectline{display:flex;align-items:center;gap:9px}.subjectline input{width:19px;height:19px;accent-color:var(--accent)}
+.badge{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--muted)}
+.pop{animation:pop .45s ease}@keyframes pop{0%{transform:scale(.96);opacity:.5}70%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+.confetti{animation:rise .75s ease}@keyframes rise{0%{transform:translateY(8px) scale(.8);opacity:0}50%{transform:translateY(-5px) scale(1.06);opacity:1}100%{transform:translateY(0) scale(1)}}
+@media(min-width:600px){main{padding-top:24px}.subject{flex-basis:160px}.themegrid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body data-theme="green"><main>
+<header><div class="logo">АНТИ<span>СКРОЛЛ</span></div><button class="iconbtn" id="settingsBtn">⚙️ Настройки</button></header>
+<div class="stats">
+<div class="stat"><b id="streak">0 🔥</b><small>дней подряд</small></div>
+<div class="stat"><b id="level">1</b><small>уровень</small></div>
+<div class="stat"><b id="right">0</b><small>верно</small></div>
+<div class="stat"><b id="wrong">0</b><small>ошибок</small></div>
+</div>
+<section id="home">
+<h1>Пять минут вместо ленты.</h1><div class="muted">Короткие уроки по программе 8 класса. Выбирай предмет или включай случайный режим.</div>
+<div class="section">Предметы · листай в сторону</div><div class="subjects" id="subjects"></div>
+<div class="section">Как заниматься?</div>
+<div class="modebar"><button class="mode active" data-mode="random">🎲 Случайно</button><button class="mode" data-mode="single">📚 Один предмет</button></div>
+<div class="panel hidden" id="singlePick"><div class="muted">Выбери предмет выше — вопросы будут только по нему.</div></div>
+<button class="primary wide" id="startBtn">Начать занятие →</button>
+<button class="secondary wide" id="priorityBtn">☆ Настроить приоритет предметов</button>
+<div class="muted" style="font-size:12px;margin-top:12px">Приоритетные предметы встречаются в случайном режиме в 2 раза чаще.</div>
+</section>
+<section id="lesson" class="hidden">
+<div class="lessonhead"><button class="back" id="backBtn">← На главную</button><span class="badge" id="subjectBadge"></span></div>
+<div class="progress"><div id="bar"></div></div><div class="muted" id="questionNo"></div><h2 id="title"></h2><div class="fact" id="fact"></div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="primary" id="nextBtn" disabled>Следующий вопрос →</button><button class="secondary" id="homeBtn">К предметам</button></div>
+</section>
+<section id="settings" class="hidden">
+<div class="lessonhead"><button class="back" id="settingsBack">← На главную</button><b>Настройки оформления</b></div>
+<div class="panel"><div class="section" style="margin-top:0">Выбери тему</div><div class="themegrid" id="themes"></div></div>
+<div class="panel"><b>О приложении</b><p class="muted">Антискролл · учебная версия для 8 класса. Прогресс хранится на этом устройстве.</p></div>
+</section>
+<section id="priority" class="hidden">
+<div class="lessonhead"><button class="back" id="priorityBack">← На главную</button><b>Приоритетные предметы</b></div>
+<div class="panel"><p class="muted">Отметь предметы, которые хочешь изучать чаще. В случайном режиме они будут выпадать в 2 раза чаще.</p><div id="priorityList"></div><button class="primary wide" id="savePriority">Сохранить</button></div>
+</section>
+</main>
+<script>
+const subjects=[
+{id:"english",name:"Английский",emoji:"🇬🇧",desc:"Грамматика · слова"},
+{id:"math",name:"Математика",emoji:"📐",desc:"Алгебра · геометрия"},
+{id:"chem",name:"Химия",emoji:"🧪",desc:"Формулы · реакции"},
+{id:"russian",name:"Русский",emoji:"📖",desc:"Орфография · грамматика"},
+{id:"physics",name:"Физика",emoji:"⚡",desc:"Формулы · задачи"},
+{id:"biology",name:"Биология",emoji:"🧬",desc:"Организм · природа"},
+{id:"geography",name:"География",emoji:"🌍",desc:"Земля · карты"},
+{id:"history",name:"История",emoji:"🏛️",desc:"История России"},
+{id:"informatics",name:"Информатика",emoji:"💻",desc:"Алгоритмы · данные"}
+];
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toLocaleDateString('sv-SE');
+let data=JSON.parse(localStorage.getItem('antiV2')||'{}');
+data={theme:data.theme||'green',mode:data.mode||'random',selected:data.selected||'english',priority:data.priority||[],right:data.right||0,wrong:data.wrong||0,xp:data.xp||0,streak:data.streak||0,lastDay:data.lastDay||'',seen:data.seen||{}};
+function save(){localStorage.setItem('antiV2',JSON.stringify(data));}
+function updateStats(){
+ let t=today();if(data.lastDay!==t){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString('sv-SE');data.streak=data.lastDay===yesterday?data.streak+1:1;data.lastDay=t;save();}
+ $('streak').textContent=data.streak+' 🔥';$('level').textContent=Math.floor(data.xp/100)+1;$('right').textContent=data.right;$('wrong').textContent=data.wrong;
+}
+function show(id){['home','lesson','settings','priority'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function applyTheme(){document.body.dataset.theme=data.theme;document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.body).getPropertyValue('--bg').trim();save();}
+function renderSubjects(){
+ $('subjects').innerHTML=subjects.map(s=>`<button class="subject" data-id="${s.id}"><span class="emoji">${s.emoji}</span><b>${s.name}</b><small>${s.desc}</small></button>`).join('');
+ document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{data.selected=b.dataset.id;document.querySelectorAll('.subject').forEach(x=>x.style.outline=x===b?'2px solid var(--accent)':'none');$('singlePick').classList.toggle('hidden',data.mode!=='single');});
+}
+const themes=[['green','🌿 Зелёная'],['purple','💜 Фиолетовая'],['light','☀️ Дневная'],['sunny','🌞 Солнечная'],['night','🌙 Ночная']];
+function renderThemes(){$('themes').innerHTML=themes.map(([id,n])=>`<button class="themeopt ${data.theme===id?'selected':''}" data-theme="${id}">${n}</button>`).join('');document.querySelectorAll('.themeopt').forEach(b=>b.onclick=()=>{data.theme=b.dataset.theme;applyTheme();renderThemes();});}
+function renderPriority(){$('priorityList').innerHTML=subjects.map(s=>`<label class="toggle"><span class="subjectline">${s.emoji} ${s.name}</span><input type="checkbox" value="${s.id}" ${data.priority.includes(s.id)?'checked':''}></label>`).join('');}
+function rnd(a){return a[Math.floor(Math.random()*a.length)];}
+function q(title,fact,question,answers,correct,why){return {title,fact,question,answers,correct,why};}
+function buildBank(id){
+ let b=[];
+ if(id==='math'){
+  for(let n=1;n<=20;n++){let a=n+3,c=n+5;b.push(q('Линейные уравнения','Чтобы найти неизвестное, перенеси числа в одну сторону, а переменную — в другую.',`${a}x = ${a* c}. Чему равен x?`,[String(c),String(a),String(c+1)],0,`x = ${a*c} / ${a} = ${c}.`));}
+  for(let n=1;n<=20;n++){let a=n+2;b.push(q('Степени','При умножении степеней с одинаковым основанием показатели складываются.',`${a}² · ${a}³ = ?`,[`${a}⁵`,`${a}⁶`,`${a}¹`],0,'Показатели складываем: 2 + 3 = 5.'));}
+  for(let n=1;n<=20;n++){let a=n+1;b.push(q('Проценты','Чтобы найти процент от числа, умножь число на процент и раздели на 100.',`Сколько составляет 10% от ${a*100}?`,[String(a*10),String(a),String(a*1000)],0,`${a*100 × 0,1 = ${a*10}.`));}
+  for(let n=1;n<=20;n++){let a=n+1;b.push(q('Функции','График линейной функции y = kx + b — прямая.',`Если y = 2x + 3, чему равен y при x = ${a}?`,[String(2*a+3),String(2*a),String(a+3)],0,`Подставляем: 2 · ${a} + 3 = ${2*a+3}.`));}
+  for(let n=1;n<=20;n++){let a=n+2;b.push(q('Геометрия','Сумма углов треугольника равна 180°.',`Два угла треугольника равны 60° и  ${a*5}°. Найди третий.`,[`${120-a*5}°`,`${180-a*5}°`,`60°`],1,`180° − 60° − ${a*5}° = ${120-a*5}°.`));}
+ } else if(id==='physics'){
+  for(let n=1;n<=20;n++){let qv=n*2,uv=2;b.push(q('Электрический заряд','Сила тока: I = q / t.',`Через проводник прошёл заряд ${qv} Кл за 2 с. Найди силу тока.`,[`${qv/2} А`,`${qv*2} А`,`2 А`],0,`I = q / t = ${qv} / 2 = ${qv/2} А.`));}
+  for(let n=1;n<=20;n++){let m=n+1;b.push(q('Закон Ома','Сила тока равна напряжению, делённому на сопротивление: I = U / R.',`U = ${m*6} В, R = 6 Ом. Найди I.`,[`${m} А`,`${m*6} А`,`6 А`],0,`I = ${m*6} / 6 = ${m} А.`));}
+  for(let n=1;n<=20;n++){let c=n+1;b.push(q('Электроёмкость','Формула электроёмкости: C = q / U.',`q = ${c*4} Кл, U = 4 В. Чему равна C?`,[`${c} Ф`,`${c*4} Ф`,`4 Ф`],0,`C = ${c*4} / 4 = ${c} Ф.`));}
+  for(let n=1;n<=20;n++){let r=n+2;b.push(q('Электрическое сопротивление','По закону Ома R = U / I.',`U = ${r*3} В, I = 3 А. Найди R.`,[`${r} Ом`,`${r*3} Ом`,`3 Ом`],0,`R = ${r*3} / 3 = ${r} Ом.`));}
+  for(let n=1;n<=20;n++){let m=n+1;b.push(q('Количество теплоты','Количество теплоты при нагревании: Q = cmΔt.',`Если c = 1, m = 2 кг, Δt = ${m}°C, чему равно Q?`,[`${2*m} Дж`,`${m} Дж`,`2 Дж`],0,`Q = 1 · 2 · ${m} = ${2*m} Дж.`));}
+ } else if(id==='chem'){
+  const elements=[['H₂O','вода'],['CO₂','углекислый газ'],['NaCl','поваренная соль'],['O₂','кислород'],['H₂','водород'],['Fe','железо'],['Cu','медь'],['NH₃','аммиак'],['CaCO₃','карбонат кальция'],['HCl','соляная кислота']];
+  for(let i=0;i<100;i++){let [f,nm]=elements[i%elements.length];let type=i%5;
+   if(type===0)b.push(q('Формулы веществ','Индекс показывает число атомов элемента в формуле.',`Как называется вещество ${f}?`,[nm,elements[(i+2)%10][1],elements[(i+4)%10][1]],0,`${f} — это ${nm}.`));
+   if(type===1)b.push(q('Атомы и молекулы','Молекула состоит из атомов.',`Сколько атомов водорода в формуле H₂O?`,['2','1','3'],0,'Индекс 2 относится к H: два атома водорода.'));
+   if(type===2)b.push(q('Химические реакции','В реакции число атомов каждого элемента сохраняется.',`Какой газ нужен для горения?`,['Кислород','Азот','Водород'],0,'Для большинства процессов горения необходим кислород.'));
+   if(type===3)b.push(q('Периодическая таблица','Символ элемента — его краткое международное обозначение.',`Как обозначается кислород?`,['O','K','C'],0,'Кислород обозначается O.'));
+   if(type===4)b.push(q('Валентность','Валентность показывает способность атома образовывать связи.',`Обычно валентность водорода равна…`,['I','II','III'],0,'Водород обычно одновалентен.'));
+  }
+ } else if(id==='russian'){
+  const pairs=[['не знаю','незнаю','С НЕ глаголы обычно пишутся раздельно.'],['тоже','то же','Слитно — в значении «также», раздельно — указательное местоимение с частицей.'],['пришёл','прешёл','Приставка ПРИ- часто обозначает приближение.'],['искусство','искуство','В слове «искусство» две С.'],['рассказать','расказать','На стыке приставки и корня пишутся две С.'],['в течение дня','в течении дня','Предлог «в течение» пишется с Е на конце.'],['в общем','вообщем','«В общем» — раздельно.'],['чтобы','что бы','Слитно — союз, раздельно — местоимение с частицей.'],['неправда','не правда','Слитно, если можно заменить синонимом без НЕ.'],['пол-лимона','пол лимона','Перед Л после пол- пишется дефис.']];
+  for(let i=0;i<100;i++){let p=pairs[i%pairs.length];b.push(q('Орфография','Вспомни правило и внимательно посмотри на написание.',`Выбери правильный вариант: ${i%2===0?'Как пишется?':'Найди верное написание.'}`,[p[0],p[1],p[0].toUpperCase()],0,p[2]));}
+ } else if(id==='english'){
+  const qs=[
+   ['She ___ to school every day.',['go','goes','going'],1,'В Present Simple с he/she/it добавляем -s: goes.'],
+   ['I ___ TV now.',['watch','am watching','watches'],1,'Now указывает на Present Continuous: am watching.'],
+   ['We ___ visit London next year.',['will','are','did'],0,'Future Simple: will + начальная форма.'],
+   ['There ___ many books on the table.',['is','are','am'],1,'Many books — множественное число, поэтому are.'],
+   ['Yesterday he ___ football.',['plays','played','playing'],1,'Yesterday — Past Simple; правильный глагол получает -ed.'],
+   ['You ___ wear a seat belt.',['should','shoulds','should to'],0,'После should используем начальную форму глагола.'],
+   ['This book is ___ than that one.',['interesting','more interesting','most interesting'],1,'Для длинных прилагательных сравнительная степень: more + adjective.'],
+   ['I have lived here ___ 2020.',['for','since','during'],1,'Since указывает на начальную точку времени.'],
+   ['If it rains, we ___ at home.',['stay','will stay','stayed'],1,'В First Conditional: If + Present Simple, will + verb.'],
+   ['She has already ___ her homework.',['do','did','done'],2,'После has в Present Perfect нужна третья форма: done.']];
+  for(let i=0;i<100;i++){let z=qs[i%qs.length];b.push(q('Грамматика английского',`Правило: ${z[3]}`,z[0],z[1],z[2],z[3]));}
+ } else if(id==='biology'){
+  const qs=[['Какой орган перекачивает кровь?',['Сердце','Лёгкие','Желудок'],0,'Сердце сокращается и обеспечивает движение крови.'],['Где происходит газообмен в лёгких?',['В альвеолах','В трахее','В гортани'],0,'Газообмен происходит через стенки альвеол.'],['Какая часть клетки содержит наследственную информацию?',['Ядро','Мембрана','Цитоплазма'],0,'В ядре находятся хромосомы с ДНК.'],['Как называются мельчайшие кровеносные сосуды?',['Капилляры','Артерии','Вены'],0,'Капилляры соединяют артериолы и венулы.'],['Какой газ растения поглощают при фотосинтезе?',['Углекислый газ','Кислород','Азот'],0,'Для фотосинтеза растения используют углекислый газ и воду.']];
+  for(let i=0;i<100;i++){let z=qs[i%qs.length];b.push(q('Биология 8 класса','Изучаем строение и работу организма.',z[0],z[1],z[2],z[3]));}
+ } else if(id==='geography'){
+  const qs=[['Как называется самая длинная параллель?',['Экватор','Тропик','Полярный круг'],0,'Экватор — самая длинная параллель.'],['Какой океан самый большой?',['Тихий','Атлантический','Индийский'],0,'Тихий океан занимает наибольшую площадь.'],['Что показывает масштаб карты?',['Во сколько раз уменьшены расстояния','Высоту гор','Направление ветра'],0,'Масштаб показывает отношение расстояния на карте к реальному.'],['Как называется оболочка Земли, где существует жизнь?',['Биосфера','Литосфера','Атмосфера'],0,'Биосфера включает области распространения жизни.'],['Какая линия делит Землю на Северное и Южное полушария?',['Экватор','Нулевой меридиан','Тропик Рака'],0,'Экватор делит Землю на два полушария.']];
+  for(let i=0;i<100;i++){let z=qs[i%qs.length];b.push(q('География 8 класса','Повторяем географические понятия.',z[0],z[1],z[2],z[3]));}
+ } else if(id==='history'){
+  const qs=[['В каком году произошло Крещение Руси?',['988','862','1147'],0,'Крещение Руси при князе Владимире произошло в 988 году.'],['Кто был первым русским царём?',['Иван IV','Пётр I','Иван III'],0,'Иван IV Грозный венчался на царство в 1547 году.'],['Как назывался свод законов при Иване III?',['Судебник 1497 года','Русская Правда','Соборное уложение'],0,'Судебник 1497 года укреплял единые нормы права.'],['Кто основал Санкт-Петербург?',['Пётр I','Екатерина II','Александр I'],0,'Город был основан Петром I в 1703 году.'],['Как называлось народное ополчение 1612 года?',['Второе ополчение','Стрелецкое войско','Ледовое войско'],0,'Второе ополчение возглавили Кузьма Минин и Дмитрий Пожарский.']];
+  for(let i=0;i<100;i++){let z=qs[i%qs.length];b.push(q('История России','Ключевые события и даты школьного курса.',z[0],z[1],z[2],z[3]));}
+ } else if(id==='informatics'){
+  const qs=[['Сколько бит в одном байте?',['8','4','16'],0,'Один байт состоит из 8 бит.'],['Что такое алгоритм?',['Точная последовательность команд','Любой рисунок','Только компьютерная игра'],0,'Алгоритм — конечная последовательность понятных команд.'],['Какое устройство вводит текст?',['Клавиатура','Монитор','Колонки'],0,'Клавиатура — устройство ввода.'],['Как называется программа для работы с таблицами?',['Электронная таблица','Текстовый редактор','Браузер'],0,'Электронные таблицы предназначены для данных и вычислений.'],['Какой символ часто обозначает начало формулы в таблицах?',['=','?','#'],0,'Формула в электронных таблицах начинается со знака равенства.']];
+  for(let i=0;i<100;i++){let z=qs[i%qs.length];b.push(q('Информатика 8 класса','Базовые понятия информатики.',z[0],z[1],z[2],z[3]));}
+ }
+ return b;
+}
+const banks=Object.fromEntries(subjects.map(s=>[s.id,buildBank(s.id)]));
+let currentSubject=null,currentQuestion=null,answered=false,session=0;
+function weightedSubject(){
+ let pool=subjects.flatMap(s=>Array(data.priority.includes(s.id)?2:1).fill(s));
+ return rnd(pool);
+}
+function pickQuestion(s){
+ let bank=banks[s.id],last=data.seen[s.id]||[];
+ let choices=bank.map((x,i)=>i).filter(i=>!last.includes(i));
+ if(!choices.length){data.seen[s.id]=[];choices=bank.map((x,i)=>i);}
+ let idx=rnd(choices);data.seen[s.id]=[...(data.seen[s.id]||[]),idx].slice(-30);save();return bank[idx];
+}
+function start(){
+ currentSubject=data.mode==='single'?subjects.find(s=>s.id===data.selected):weightedSubject();
+ session++;show('lesson');nextQuestion(true);
+}
+function nextQuestion(first=false){
+ answered=false;currentQuestion=pickQuestion(currentSubject);
+ $('subjectBadge').textContent=currentSubject.emoji+' '+currentSubject.name;
+ $('questionNo').textContent=`Вопрос ${session} · Уровень ${Math.floor(data.xp/100)+1}`;
+ $('title').textContent=currentQuestion.title;$('fact').textContent=currentQuestion.fact;
+ $('question').textContent=currentQuestion.question;$('feedback').textContent='';
+ $('bar').style.width='0%';$('nextBtn').disabled=true;
+ let order=currentQuestion.answers.map((x,i)=>({x,i})).sort(()=>Math.random()-.5);
+ currentQuestion.correctDisplay=order.findIndex(x=>x.i===currentQuestion.correct);
+ $('answers').innerHTML=order.map((x,i)=>`<button class="answer" data-i="${i}">${String.fromCharCode(65+i)}. ${x.x}</button>`).join('');
+ document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>checkAnswer(Number(b.dataset.i),order));
+ $('lesson').classList.remove('pop');void $('lesson').offsetWidth;$('lesson').classList.add('pop');
+}
+function checkAnswer(i,order){
+ if(answered)return;answered=true;let ok=i===currentQuestion.correctDisplay;
+ document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===currentQuestion.correctDisplay)b.classList.add('correct');else if(j===i)b.classList.add('wrong');});
+ if(ok){data.right++;data.xp+=10;$('feedback').textContent='Верно! ✨ '+currentQuestion.why;$('feedback').classList.add('confetti');}
+ else{data.wrong++;$('feedback').textContent='Пока ошибка — ничего страшного. '+currentQuestion.why;$('feedback').classList.remove('confetti');}
+ save();updateStats();$('bar').style.width='100%';$('nextBtn').disabled=false;
+}
+$('nextBtn').onclick=()=>{if(data.mode==='random')currentSubject=weightedSubject();nextQuestion();};
+$('backBtn').onclick=$('homeBtn').onclick=()=>show('home');
+$('startBtn').onclick=start;
+$('settingsBtn').onclick=()=>{renderThemes();show('settings');};
+$('settingsBack').onclick=()=>show('home');
+$('priorityBtn').onclick=()=>{renderPriority();show('priority');};
+$('priorityBack').onclick=()=>show('home');
+$('savePriority').onclick=()=>{data.priority=[...document.querySelectorAll('#priorityList input:checked')].map(x=>x.value);save();show('home');};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{data.mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b));$('singlePick').classList.toggle('hidden',data.mode!=='single');save();});
+applyTheme();renderSubjects();updateStats();
+</script></body></html>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
